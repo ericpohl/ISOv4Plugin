@@ -32,6 +32,24 @@ class Program
                         continue;
                     }
 
+                    // TEMP: list every working data representation across all depths
+                    var repCounts = new SortedDictionary<string, int>();
+                    for (int d = 0; d <= operation.MaxDepth; d++)
+                    {
+                        foreach (var deu in operation.GetDeviceElementUses(d))
+                        {
+                            foreach (var wd in deu.GetWorkingDatas())
+                            {
+                                var key = $"{wd.Representation?.Code} [{wd.Representation?.CodeSource}]";
+                                repCounts[key] = repCounts.GetValueOrDefault(key) + 1;
+                            }
+                        }
+                    }
+                    foreach (var (key, n) in repCounts)
+                    {
+                        Console.WriteLine($" REP {n,4}  {key}");
+                    }
+
                     // Find device element uses for sections
                     int depth = 2;
                     var workingDatas = new List<(string, WorkingData)>();
